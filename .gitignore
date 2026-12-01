@@ -1,0 +1,27 @@
+# Ambientes e caches Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+
+# Dados de execução local (persistência de lançamentos)
+data/lancamentos.jsonl
+
+# Materiais didáticos locais do curso (não versionados no repositório público)
+aula_1/
+
+# Logs e arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
