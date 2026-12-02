@@ -49,6 +49,5 @@
 
 ## 5. Limitações e Pendências Conhecidas
 
-- MCP `ai-memory` indisponível nesta sessão; documentação local mantida como fonte de verdade.
-- Seção 1 (Identificação) de `docs/relatorio_ciclo_1/relatorio.md` aguarda dados pessoais do autor (nome, e-mail de inscrição e link do repositório no GitHub).
-- Tag `v0.4` e `git push` para o GitHub aguardam revisão final e confirmação do usuário.
+- Versão `v0.4` concluída, revisada, publicada no GitHub (`https://github.com/ericfloriano/AccountingAgent`) e sincronizada com `ai-memory` via CLI local (`ai-memory 3.2.8`).
+- Evoluções previstas para os próximos ciclos do curso: `skills/` (Ciclo 2), memória persistente/RAG (Ciclo 3), multiagentes (Ciclo 4), harness/segurança/avaliação (Ciclo 5) e API/human-in-the-loop/deploy (Ciclo 6).

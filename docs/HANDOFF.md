@@ -7,7 +7,7 @@
 - **Etapa 1 (Alinhamento e planejamento técnico):** Concluída e aprovada.
 - **Etapa 2 (Fundação e domínio):** Concluída.
 - **Etapa 3 (LLM, ferramentas, Planner, Agent Loop e CLI):** Concluída.
-- **Etapa 4 (Experimentos reais e fechamento do Ciclo 1):** **Praticamente concluída** — todos os experimentos, operações A/B/C, evidências, testes de integração e relatório foram gerados e validados; resta apenas preencher a Seção 1 (Identificação) do relatório, configurar o remote do GitHub e criar a tag `v0.4`.
+- **Etapa 4 (Experimentos reais e fechamento do Ciclo 1):** **Concluída** — entrega `v0.4` finalizada, taggeada, publicada em `https://github.com/ericfloriano/AccountingAgent` e sincronizada no `ai-memory`.
 
 ## O que foi Concluído na Etapa 4
 
@@ -17,16 +17,15 @@
 4. Execução real das **Operações A (obrigatória), B e C** via CLI `accounting-agent`, com logs e traces JSON salvos em `docs/experiments/`.
 5. Redação do relatório completo do Ciclo 1 em `docs/relatorio_ciclo_1/relatorio.md` seguindo as 7 seções do gabarito (`desafio_1.pdf`).
 
-## Próximas Tarefas (Fechamento da Entrega)
+## Próximas Tarefas (Ciclo 2 em diante)
 
-1. Preencher Seção 1 (Identificação: nome, e-mail de inscrição, link do GitHub) em `docs/relatorio_ciclo_1/relatorio.md`.
-2. Configurar remote do GitHub (`git remote add origin ...`), revisar o repositório e criar a tag `v0.4` após aprovação do usuário.
-3. *(Opcional / Segurança)* Se o usuário compartilhou a `OPENAI_API_KEY` em chat, rotacionar a chave no painel da OpenAI e atualizar apenas no `.env` local.
+1. Iniciar o **Ciclo 2 (Tools, Skills e Contexto)** aproveitando o pacote reservado `src/accounting_agent/skills/`.
+2. Consultar `docs/CONTEXT.md`, `docs/adr/` e as páginas salvas no `ai-memory` antes de propor mudanças arquiteturais.
 
 ## Bloqueios e Pendências
 
-- MCP `ai-memory` indisponível nesta sessão.
-- Dados pessoais de identificação e URL do repositório GitHub ainda não informados.
+- Nenhum bloqueio ativo para a entrega do Ciclo 1 (`v0.4`).
+- Repositório publicado em `https://github.com/ericfloriano/AccountingAgent` (branch `main`, tag `v0.4`).
 
 ## Arquivos Relevantes
 

@@ -4,10 +4,10 @@
 
 ## 1. Identificação
 
-- **Nome:** *(preencher antes do envio)*
-- **E-mail de inscrição:** *(preencher antes do envio)*
-- **Link do repositório no GitHub:** *(preencher após configurar remote e publicar)*
-- **Versão / Tag entregue:** `v0.4` *(a ser criada após revisão final)*
+- **Nome:** Eric Floriano da Silveira Bueno
+- **E-mail de inscrição:** ericfloriano@gmail.com
+- **Link do repositório no GitHub:** [https://github.com/ericfloriano/AccountingAgent](https://github.com/ericfloriano/AccountingAgent)
+- **Versão / Tag entregue:** `v0.4` (branch `main`)
 
 ---
 
@@ -84,12 +84,16 @@ Implementado explicitamente em `src/accounting_agent/agents/loop.py` (`Accountin
 - **ID do lançamento:** `3745f26e-4898-4184-8461-9f338f20306b`
 - **Débito:** `4.1.1` — Despesa com material de escritório — **R$ 480,00**
 - **Crédito:** `1.1.1` — Caixa — **R$ 480,00**
+- **Histórico:** *"Compra de material de escritório à vista, paga em dinheiro."*
+- **Justificativa:** *"Debita-se a despesa de material de escritório e credita-se Caixa pela saída do dinheiro."*
 - **Destaque de adaptação no loop:** na Iteração 1 o agente buscou `"dinheiro"` (0 resultados); na Iteração 2 ajustou autonomamente para `"caixa"` e encontrou `1.1.1`.
 
 ### Operação C (opcional) — `COMPLETED` em 3 iterações (`openai:gpt-6-luna`, 0 fallbacks)
 - **ID do lançamento:** `59693f87-46e2-49ad-9f7f-b3320e4abf5c`
 - **Débito:** `1.1.2` — Bancos conta movimento — **R$ 1.200,00**
 - **Crédito:** `1.1.3` — Clientes (duplicatas a receber) — **R$ 1.200,00**
+- **Histórico:** *"Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária."*
+- **Justificativa:** *"O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber)."*
 
 ### Como foi validado (código determinístico)
 Todos os lançamentos passaram por `validar_lancamento()` (`src/accounting_agent/domain/validator.py`) utilizando `decimal.Decimal` (com rejeição explícita de `float` e `bool`):
@@ -171,4 +175,5 @@ Na primeira execução do teste de integração da Operação A, o `gpt-6-luna` 
 ### Limitações e o que faria diferente nos próximos ciclos
 - **Fallback em produção:** a cadeia de fallback foi testada exaustivamente em testes unitários com falhas simuladas (401, 404, 429, parsing error); como `openai:gpt-6-luna` respondeu normalmente em todas as execuções reais, o fallback para `gpt-5-mini` e `openrouter:google/gemini-2.5-flash-lite` não precisou ser acionado durante as operações A, B e C.
 - **Persistência atual:** utiliza arquivo JSONL local (`data/lancamentos.jsonl`), adequado ao Ciclo 1; em ciclos futuros evoluirá para banco relacional/auditoria com controle de concorrência, aprovação humana (human-in-the-loop) e leitura de documentos fiscais reais.
-- **MCP `ai-memory`:** indisponível no ambiente durante o ciclo; toda a memória de decisões e continuidade foi mantida em `docs/CONTEXT.md`, `docs/HANDOFF.md` e `docs/adr/`.
+- **Memória de projeto (`ai-memory`):** sincronizada via CLI `ai-memory 3.2.8` local (complementando `docs/CONTEXT.md`, `docs/HANDOFF.md` e `docs/adr/`).
+
