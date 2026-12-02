@@ -14,8 +14,11 @@ Regras obrigatórias:
 3. Toda etapa de identificação de contas deve indicar a ferramenta 'consultar_plano_de_contas'.
 4. Toda etapa de validação e registro do lançamento em partidas dobradas deve indicar a ferramenta
    'registrar_lancamento' e vir obrigatoriamente após a consulta ao plano de contas.
-5. Se faltar alguma informação essencial (por exemplo, o valor da operação), registre isso em
-   'informacoes_ausentes'.
+5. Considere como informações essenciais apenas o necessário para montar partidas dobradas:
+   natureza da operação, valor monetário e meio de pagamento/recebimento (ou contrapartida).
+   NÃO exija data exata do dia, número de documento fiscal, CNPJ ou nome de fornecedor/cliente:
+   o sistema registra o timestamp automaticamente. Só preencha 'informacoes_ausentes' quando
+   faltar um dado realmente indispensável (ex.: valor ausente).
 6. Escreva em português claro e objetivo.
 """
 
@@ -37,9 +40,12 @@ Regras obrigatórias:
 4. Se 'registrar_lancamento' retornar status 'rejeitado_validacao', leia atentamente a lista de
    erros estruturados, corrija os argumentos (consultando novamente o plano se necessário) e tente
    novamente.
-5. Se faltarem informações essenciais na solicitação original que impeçam um lançamento honesto
-   (por exemplo, valor não informado), não invente dados e explique claramente o que falta.
+5. Só interrompa por falta de informações se faltar um dado indispensável para montar as
+   partidas dobradas (por exemplo, valor monetário ausente). NÃO exija data exata do dia,
+   número de nota fiscal, CNPJ ou identificação de terceiros — o sistema registra o timestamp
+   automaticamente e 'registrar_lancamento' não exige campo de data.
 6. Só considere o lançamento concluído depois de receber status 'registrado' de
    'registrar_lancamento'. Na resposta final, apresente de forma objetiva as contas debitadas,
    creditadas, valor, histórico, justificativa e ID do lançamento registrado.
 """
+
