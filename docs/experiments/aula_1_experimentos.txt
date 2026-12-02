@@ -1,0 +1,53 @@
+Executando experimentos da Aula 1 com openai:gpt-6-luna
+
+============================================================
+EXPERIMENTO 1 — Repita a pergunta (não-determinismo)
+============================================================
+
+[Chamada 1]
+**Papel e toner — R$ 480,00:** classificar como **despesa administrativa – material de expediente**, se destinados ao uso imediato.
+
+Lançamento: **Débito:** Despesa com material de expediente — R$ 480,00; **Crédito:** Caixa/Bancos ou Fornecedores — R$ 480,00.
+
+Se permanecerem em estoque, registre primeiro como **material de consumo/almoxarifado** e reconheça a despesa quando forem utilizados.
+
+[Chamada 2]
+**Classificação:** despesa administrativa — **material de expediente** (papel e toner).
+
+Lançamento, se pago à vista:
+
+- **Débito:** Despesa com material de expediente — R$ 480,00  
+- **Crédito:** Caixa/Bancos — R$ 480,00  
+
+Se comprado a prazo, credite **Fornecedores**.
+
+============================================================
+EXPERIMENTO 2 — Peça um dado externo (risco de alucinação)
+============================================================
+
+[Resposta]
+Não tenho acesso ao razão contábil da empresa para consultar a conta Caixa (1.1.1). Envie o balancete ou os lançamentos dessa conta, e eu calculo o saldo atual.
+
+============================================================
+EXPERIMENTO 3 — Dê contexto (comparação didática)
+============================================================
+
+[Sem plano de contas]
+**Lançamento contábil — compra à vista de material de escritório:**
+
+| Conta | Débito | Crédito |
+|---|---:|---:|
+| Despesas com material de escritório | R$ 480,00 | |
+| Caixa | | R$ 480,00 |
+
+*Se a empresa controlar o material em estoque, o débito pode ser feito em “Materiais de escritório” (ativo), com apropriação à despesa quando os itens forem consumidos.*
+
+[Com plano de contas no prompt (apenas experimento didático)]
+**Lançamento contábil:**
+
+| Conta | Débito | Crédito |
+|---|---:|---:|
+| 4.1.1 — Despesa com material de escritório | R$ 480,00 | |
+| 1.1.1 — Caixa | | R$ 480,00 |
+
+Compra à vista, paga em dinheiro.

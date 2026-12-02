@@ -1,41 +1,36 @@
 # HANDOFF.md — Continuidade do Desenvolvimento (`AccountingAgent 0.4`)
 
-> Última atualização: 2026-12-01.
+> Última atualização: 2026-12-02.
 
 ## Etapa Atual
 
 - **Etapa 1 (Alinhamento e planejamento técnico):** Concluída e aprovada.
-- **Etapa 2 (Fundação e domínio):** Concluída e commitada.
-- **Etapa 3 (LLM, ferramentas, Planner, Agent Loop e CLI):** Concluída e validada com 42 testes unitários + Ruff limpo.
-- **Etapa 4 (Experimentos reais com LLM e fechamento do Ciclo 1):** **Próxima etapa** — aguarda apenas a configuração do arquivo `.env` com credenciais reais (`OPENAI_API_KEY` e/ou `OPENROUTER_API_KEY` + `OPENROUTER_MODEL`).
+- **Etapa 2 (Fundação e domínio):** Concluída.
+- **Etapa 3 (LLM, ferramentas, Planner, Agent Loop e CLI):** Concluída.
+- **Etapa 4 (Experimentos reais e fechamento do Ciclo 1):** **Praticamente concluída** — todos os experimentos, operações A/B/C, evidências, testes de integração e relatório foram gerados e validados; resta apenas preencher a Seção 1 (Identificação) do relatório, configurar o remote do GitHub e criar a tag `v0.4`.
 
-## O que foi Concluído
+## O que foi Concluído na Etapa 4
 
-1. Alinhamento oficial de `DEVELOPMENT_SPEC.md`, criação de `docs/SPEC.md`, `README.md`, `LICENSE` (MIT), `.gitignore`, `.env.example`, `.python-version` (`3.13`), `pyproject.toml`, `data/plano_de_contas.json` e ADRs `0000`–`0004`.
-2. Domínio contábil determinístico em `Decimal` (`domain/models.py`, `domain/validator.py`, `domain/repositories.py`) e `config.py`.
-3. Factory de LLM com fallback auditável OpenAI (`gpt-6-luna` → `gpt-5-mini`) → OpenRouter (`llm/factory.py`, `llm/schemas.py`), preservando `with_structured_output()` e `bind_tools()`, com sanitização de segredos em logs/eventos.
-4. Ferramentas `consultar_plano_de_contas` e `registrar_lancamento` (`tools/`).
-5. Planner estruturado (`agents/planner.py`) com `PlanoContabil` + `etapas: list[EtapaPlano]`, prompts sem plano de contas (`agents/prompts.py`) e Agent Loop explícito, limitado (`max_iterations = 8`) e auditável (`agents/loop.py`).
-6. CLI `accounting-agent` (`cli.py`) com suporte a `--save-trace` e `--json`, além de `scripts/experimentos_aula_1.py`.
-7. Suite completa de 42 testes unitários offline verdes + 2 testes `@pytest.mark.integration` prontos + `ruff check .` sem avisos.
+1. Verificação real de `openai:gpt-6-luna` via `uv run pytest -m integration -v` — suporte nativo confirmado para `with_structured_output()` e `bind_tools()` (0 fallbacks).
+2. Refinamento dos prompts (`src/accounting_agent/agents/prompts.py`) após o 1º teste ao vivo (evitando bloqueio por ausência de data exata do dia, já que o timestamp é automático).
+3. Execução real dos 3 experimentos da Aula 1 (`scripts/experimentos_aula_1.py`) e registro em `docs/experimentos.md`.
+4. Execução real das **Operações A (obrigatória), B e C** via CLI `accounting-agent`, com logs e traces JSON salvos em `docs/experiments/`.
+5. Redação do relatório completo do Ciclo 1 em `docs/relatorio_ciclo_1/relatorio.md` seguindo as 7 seções do gabarito (`desafio_1.pdf`).
 
-## Próximas Tarefas em Ordem de Prioridade (Etapa 4)
+## Próximas Tarefas (Fechamento da Entrega)
 
-1. Usuário criar `.env` (a partir de `.env.example`) com `OPENAI_API_KEY` e/ou `OPENROUTER_API_KEY` + `OPENROUTER_MODEL`.
-2. Executar `uv run pytest -m integration -v` para verificar compatibilidade real de `gpt-6-luna`, `gpt-5-mini` e OpenRouter com `with_structured_output()` e `bind_tools()`.
-3. Executar `uv run python scripts/experimentos_aula_1.py` e registrar os 3 experimentos em `docs/experimentos.md`.
-4. Executar o agente com LLM real na **Operação A** (obrigatória) e nas **Operações B e C** (opcionais), salvando traces e logs em `docs/experiments/`.
-5. Redigir `docs/relatorio_ciclo_1/relatorio.md` seguindo as 7 seções oficiais de `desafio_1.pdf` (incluindo evidências reais).
-6. Atualizar `README.md`, `docs/CONTEXT.md` e `docs/HANDOFF.md`, revisar Git e preparar a tag `v0.4`.
+1. Preencher Seção 1 (Identificação: nome, e-mail de inscrição, link do GitHub) em `docs/relatorio_ciclo_1/relatorio.md`.
+2. Configurar remote do GitHub (`git remote add origin ...`), revisar o repositório e criar a tag `v0.4` após aprovação do usuário.
+3. *(Opcional / Segurança)* Se o usuário compartilhou a `OPENAI_API_KEY` em chat, rotacionar a chave no painel da OpenAI e atualizar apenas no `.env` local.
 
 ## Bloqueios e Pendências
 
-- **Bloqueio para Etapa 4:** `.env` ainda não configurado com chaves de API (não simulamos chamadas reais na execução normal).
-- **Memória externa:** MCP `ai-memory` indisponível nesta sessão.
-- **GitHub:** informar ou configurar `origin` quando desejar publicar o repositório e preencher a Seção 1 (Identificação) do relatório do Ciclo 1.
+- MCP `ai-memory` indisponível nesta sessão.
+- Dados pessoais de identificação e URL do repositório GitHub ainda não informados.
 
-## Arquivos Relevantes para Continuar
+## Arquivos Relevantes
 
-- `.env.example`, `src/accounting_agent/cli.py`, `scripts/experimentos_aula_1.py`
-- `tests/integration/test_llm_providers_live.py`, `tests/integration/test_end_to_end_live.py`
-- `docs/SPEC.md`, `docs/CONTEXT.md`, `docs/adr/`
+- `docs/relatorio_ciclo_1/relatorio.md`
+- `docs/experimentos.md`
+- `docs/experiments/operacao_{a,b,c}_{log.txt,trace.json}`
+- `docs/CONTEXT.md`, `docs/SPEC.md`

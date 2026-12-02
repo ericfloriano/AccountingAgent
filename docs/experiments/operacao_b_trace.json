@@ -1,0 +1,231 @@
+{
+  "run_id": "61c778a6-b580-426c-bed9-e2794bfd3258",
+  "timestamp_inicio_utc": "2026-12-02T12:57:19.726494Z",
+  "timestamp_fim_utc": "2026-12-02T12:57:29.870769Z",
+  "solicitacao": "Compra de material de escritório à vista, no valor de R$ 480,00, paga em dinheiro.",
+  "plano": {
+    "operacao_identificada": "Compra de material de escritório à vista, paga em dinheiro.",
+    "valor_identificado": "480.00",
+    "meio_pagamento_ou_recebimento": "Dinheiro",
+    "intencao_contabil": "Reconhecer uma despesa de material de escritório contra a conta correspondente ao dinheiro.",
+    "informacoes_ausentes": [],
+    "etapas": [
+      {
+        "ordem": 1,
+        "acao": "Consultar o plano de contas para identificar as contas correspondentes à despesa de material de escritório e ao dinheiro.",
+        "ferramenta_sugerida": "consultar_plano_de_contas",
+        "objetivo": "Obter as contas adequadas para representar a despesa e a saída de dinheiro."
+      },
+      {
+        "ordem": 2,
+        "acao": "Validar e registrar o lançamento em partidas dobradas pelo valor de R$ 480,00.",
+        "ferramenta_sugerida": "registrar_lancamento",
+        "objetivo": "Debitar a conta de despesa de material de escritório e creditar a conta de dinheiro, conforme as contas identificadas."
+      }
+    ]
+  },
+  "provedor_planner": "openai",
+  "modelo_planner": "gpt-6-luna",
+  "iteracoes_executadas": 4,
+  "limite_iteracoes": 8,
+  "iteracoes": [
+    {
+      "iteracao": 1,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "consultar_plano_de_contas",
+        "consultar_plano_de_contas"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 2,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "consultar_plano_de_contas"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 3,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "registrar_lancamento"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 4,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [],
+      "resumo_resposta": "Lançamento registrado com sucesso.\n\n- **Débito:** Despesa com material de escritório (4.1.1) — R$ 480,00\n- **Crédito:** Caixa (1.1.1) — R$ 480,00\n- **Histórico:** Compra de material de escritório à vista, paga em dinheiro.\n- **Justificativa:** Reconhecimento da despesa e da saída de dinheiro do Caixa.\n- **ID do lançamento:** `3745f26e-4898-4184-8461-9f338f20306b`"
+    }
+  ],
+  "chamadas_ferramentas": [
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_5b4a33fe319145b4aaa771c404746a02",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "material de escritório",
+        "grupo": "Despesa",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "4.1.1",
+            "nome": "Despesa com material de escritório",
+            "grupo": "Despesa"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    },
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_a6344de0aeb746bf926a72525f03b2ec",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "dinheiro",
+        "grupo": "Ativo",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 0,
+        "contas": [],
+        "erro_codigo": null,
+        "mensagem": "Nenhuma conta encontrada para os filtros informados. Tente outro termo ou use listar_todas=True."
+      },
+      "erro": null,
+      "duracao_ms": 0
+    },
+    {
+      "iteracao": 2,
+      "tool_call_id": "call_IqlThjzew71Oznbe2KFiZX8Z",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "caixa",
+        "grupo": "Ativo",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "1.1.1",
+            "nome": "Caixa",
+            "grupo": "Ativo"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    },
+    {
+      "iteracao": 3,
+      "tool_call_id": "call_LPNAzFaT71GPK9ILoZJyYQgK",
+      "nome": "registrar_lancamento",
+      "argumentos": {
+        "partidas": [
+          {
+            "codigo_conta": "4.1.1",
+            "tipo": "debito",
+            "valor": "480.00"
+          },
+          {
+            "codigo_conta": "1.1.1",
+            "tipo": "credito",
+            "valor": "480.00"
+          }
+        ],
+        "historico": "Compra de material de escritório à vista, paga em dinheiro.",
+        "justificativa": "Debita-se a despesa de material de escritório e credita-se Caixa pela saída do dinheiro."
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "status": "registrado",
+        "lancamento_id": "3745f26e-4898-4184-8461-9f338f20306b",
+        "timestamp_utc": "2026-12-02T12:57:27.109604+00:00",
+        "partidas": [
+          {
+            "codigo_conta": "4.1.1",
+            "nome_conta": "Despesa com material de escritório",
+            "tipo": "debito",
+            "valor": "480.00"
+          },
+          {
+            "codigo_conta": "1.1.1",
+            "nome_conta": "Caixa",
+            "tipo": "credito",
+            "valor": "480.00"
+          }
+        ],
+        "total_debitos": "480.00",
+        "total_creditos": "480.00",
+        "historico": "Compra de material de escritório à vista, paga em dinheiro.",
+        "justificativa": "Debita-se a despesa de material de escritório e credita-se Caixa pela saída do dinheiro.",
+        "erros": [],
+        "mensagem": "Lançamento contábil validado e registrado com sucesso."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    }
+  ],
+  "eventos_fallback": [],
+  "erros_recuperados": [],
+  "validacao_final": {
+    "valido": true,
+    "total_debitos": "480.00",
+    "total_creditos": "480.00",
+    "erros": []
+  },
+  "lancamento_registrado": {
+    "sucesso": true,
+    "status": "registrado",
+    "lancamento_id": "3745f26e-4898-4184-8461-9f338f20306b",
+    "timestamp_utc": "2026-12-02T12:57:27.109604+00:00",
+    "partidas": [
+      {
+        "codigo_conta": "4.1.1",
+        "nome_conta": "Despesa com material de escritório",
+        "tipo": "debito",
+        "valor": "480.00"
+      },
+      {
+        "codigo_conta": "1.1.1",
+        "nome_conta": "Caixa",
+        "tipo": "credito",
+        "valor": "480.00"
+      }
+    ],
+    "total_debitos": "480.00",
+    "total_creditos": "480.00",
+    "historico": "Compra de material de escritório à vista, paga em dinheiro.",
+    "justificativa": "Debita-se a despesa de material de escritório e credita-se Caixa pela saída do dinheiro.",
+    "erros": [],
+    "mensagem": "Lançamento contábil validado e registrado com sucesso."
+  },
+  "status_final": "completed",
+  "resposta_final": "Lançamento registrado com sucesso.\n\n- **Débito:** Despesa com material de escritório (4.1.1) — R$ 480,00\n- **Crédito:** Caixa (1.1.1) — R$ 480,00\n- **Histórico:** Compra de material de escritório à vista, paga em dinheiro.\n- **Justificativa:** Reconhecimento da despesa e da saída de dinheiro do Caixa.\n- **ID do lançamento:** `3745f26e-4898-4184-8461-9f338f20306b`"
+}

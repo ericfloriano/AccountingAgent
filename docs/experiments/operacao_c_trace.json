@@ -1,0 +1,201 @@
+{
+  "run_id": "3550f561-60fc-458d-9fa0-3319b60c491f",
+  "timestamp_inicio_utc": "2026-12-02T12:57:31.397509Z",
+  "timestamp_fim_utc": "2026-12-02T12:57:39.393135Z",
+  "solicitacao": "Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta bancária.",
+  "plano": {
+    "operacao_identificada": "Recebimento de R$ 1.200,00 de cliente referente a uma duplicata, depositado em conta bancária.",
+    "valor_identificado": "1200.00",
+    "meio_pagamento_ou_recebimento": "Depósito em conta bancária",
+    "intencao_contabil": "Debitar a conta bancária e creditar a conta de duplicatas a receber, sem definir códigos de contas.",
+    "informacoes_ausentes": [],
+    "etapas": [
+      {
+        "ordem": 1,
+        "acao": "Consultar o plano de contas para identificar as contas correspondentes à conta bancária e às duplicatas a receber.",
+        "ferramenta_sugerida": "consultar_plano_de_contas",
+        "objetivo": "Obter as contas adequadas para registrar o recebimento da duplicata."
+      },
+      {
+        "ordem": 2,
+        "acao": "Validar e registrar o recebimento de R$ 1.200,00 em partidas dobradas, após identificar as contas no plano de contas.",
+        "ferramenta_sugerida": "registrar_lancamento",
+        "objetivo": "Registrar o débito na conta bancária e o crédito em duplicatas a receber."
+      }
+    ]
+  },
+  "provedor_planner": "openai",
+  "modelo_planner": "gpt-6-luna",
+  "iteracoes_executadas": 3,
+  "limite_iteracoes": 8,
+  "iteracoes": [
+    {
+      "iteracao": 1,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "consultar_plano_de_contas",
+        "consultar_plano_de_contas"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 2,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "registrar_lancamento"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 3,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [],
+      "resumo_resposta": "Lançamento registrado com sucesso.\n\n- **Débito:** Bancos conta movimento (1.1.2) — R$ 1.200,00\n- **Crédito:** Clientes (duplicatas a receber) (1.1.3) — R$ 1.200,00\n- **Histórico:** Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária.\n- **Justificativa:** O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber).\n- **ID do lançamento:** 59693f87-46e2-49ad-9f7f-b3320e4abf5c"
+    }
+  ],
+  "chamadas_ferramentas": [
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_2161efbec35a4ca69ea68705505d443b",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "bancos",
+        "grupo": "Ativo",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "1.1.2",
+            "nome": "Bancos conta movimento",
+            "grupo": "Ativo"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    },
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_0c37320fb7394d008b704f6df2acd31c",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "duplicatas a receber",
+        "grupo": "Ativo",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "1.1.3",
+            "nome": "Clientes (duplicatas a receber)",
+            "grupo": "Ativo"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 0
+    },
+    {
+      "iteracao": 2,
+      "tool_call_id": "call_GAfWrucUkudw48EHYblTdeoJ",
+      "nome": "registrar_lancamento",
+      "argumentos": {
+        "partidas": [
+          {
+            "codigo_conta": "1.1.2",
+            "tipo": "debito",
+            "valor": "1200.00"
+          },
+          {
+            "codigo_conta": "1.1.3",
+            "tipo": "credito",
+            "valor": "1200.00"
+          }
+        ],
+        "historico": "Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária.",
+        "justificativa": "O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber)."
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "status": "registrado",
+        "lancamento_id": "59693f87-46e2-49ad-9f7f-b3320e4abf5c",
+        "timestamp_utc": "2026-12-02T12:57:37.407814+00:00",
+        "partidas": [
+          {
+            "codigo_conta": "1.1.2",
+            "nome_conta": "Bancos conta movimento",
+            "tipo": "debito",
+            "valor": "1200.00"
+          },
+          {
+            "codigo_conta": "1.1.3",
+            "nome_conta": "Clientes (duplicatas a receber)",
+            "tipo": "credito",
+            "valor": "1200.00"
+          }
+        ],
+        "total_debitos": "1200.00",
+        "total_creditos": "1200.00",
+        "historico": "Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária.",
+        "justificativa": "O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber).",
+        "erros": [],
+        "mensagem": "Lançamento contábil validado e registrado com sucesso."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    }
+  ],
+  "eventos_fallback": [],
+  "erros_recuperados": [],
+  "validacao_final": {
+    "valido": true,
+    "total_debitos": "1200.00",
+    "total_creditos": "1200.00",
+    "erros": []
+  },
+  "lancamento_registrado": {
+    "sucesso": true,
+    "status": "registrado",
+    "lancamento_id": "59693f87-46e2-49ad-9f7f-b3320e4abf5c",
+    "timestamp_utc": "2026-12-02T12:57:37.407814+00:00",
+    "partidas": [
+      {
+        "codigo_conta": "1.1.2",
+        "nome_conta": "Bancos conta movimento",
+        "tipo": "debito",
+        "valor": "1200.00"
+      },
+      {
+        "codigo_conta": "1.1.3",
+        "nome_conta": "Clientes (duplicatas a receber)",
+        "tipo": "credito",
+        "valor": "1200.00"
+      }
+    ],
+    "total_debitos": "1200.00",
+    "total_creditos": "1200.00",
+    "historico": "Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária.",
+    "justificativa": "O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber).",
+    "erros": [],
+    "mensagem": "Lançamento contábil validado e registrado com sucesso."
+  },
+  "status_final": "completed",
+  "resposta_final": "Lançamento registrado com sucesso.\n\n- **Débito:** Bancos conta movimento (1.1.2) — R$ 1.200,00\n- **Crédito:** Clientes (duplicatas a receber) (1.1.3) — R$ 1.200,00\n- **Histórico:** Recebimento de R$ 1.200,00 de cliente referente a duplicata, depositado na conta bancária.\n- **Justificativa:** O depósito aumenta Bancos conta movimento; a baixa da duplicata reduz Clientes (duplicatas a receber).\n- **ID do lançamento:** 59693f87-46e2-49ad-9f7f-b3320e4abf5c"
+}

@@ -1,0 +1,201 @@
+{
+  "run_id": "a0634749-ff3a-4c76-87a2-56795ec6f2ae",
+  "timestamp_inicio_utc": "2026-12-02T12:57:09.829047Z",
+  "timestamp_fim_utc": "2026-12-02T12:57:18.197710Z",
+  "solicitacao": "Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária.",
+  "plano": {
+    "operacao_identificada": "Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária.",
+    "valor_identificado": "2500.00",
+    "meio_pagamento_ou_recebimento": "Transferência bancária",
+    "intencao_contabil": "Reconhecer a despesa de aluguel do escritório contra a conta bancária utilizada no pagamento.",
+    "informacoes_ausentes": [],
+    "etapas": [
+      {
+        "ordem": 1,
+        "acao": "Consultar o plano de contas para identificar as contas correspondentes à despesa de aluguel do escritório e à conta bancária.",
+        "ferramenta_sugerida": "consultar_plano_de_contas",
+        "objetivo": "Identificar as contas contábeis adequadas sem presumir códigos."
+      },
+      {
+        "ordem": 2,
+        "acao": "Validar e registrar o lançamento em partidas dobradas: débito na despesa de aluguel e crédito na conta bancária, no valor de R$ 2.500,00, referente a novembro de 2026.",
+        "ferramenta_sugerida": "registrar_lancamento",
+        "objetivo": "Registrar o pagamento do aluguel com débitos e créditos balanceados."
+      }
+    ]
+  },
+  "provedor_planner": "openai",
+  "modelo_planner": "gpt-6-luna",
+  "iteracoes_executadas": 3,
+  "limite_iteracoes": 8,
+  "iteracoes": [
+    {
+      "iteracao": 1,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "consultar_plano_de_contas",
+        "consultar_plano_de_contas"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 2,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [
+        "registrar_lancamento"
+      ],
+      "resumo_resposta": null
+    },
+    {
+      "iteracao": 3,
+      "provedor": "openai",
+      "modelo": "gpt-6-luna",
+      "tool_calls_solicitadas": [],
+      "resumo_resposta": "Lançamento registrado com sucesso.\n\n- **Débito:** Despesa com aluguel (4.1.2) — R$ 2.500,00\n- **Crédito:** Bancos conta movimento (1.1.2) — R$ 2.500,00\n- **Histórico:** Pagamento do aluguel do escritório referente a novembro de 2026, por transferência bancária.\n- **Justificativa:** A despesa de aluguel é debitada e a conta bancária é creditada pela saída de recursos.\n- **ID do lançamento:** `76cbe265-6ab2-4c60-aaee-02a2b94a8a96`"
+    }
+  ],
+  "chamadas_ferramentas": [
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_5af8ccba926342a7aa2e9eef2e985e9d",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "aluguel",
+        "grupo": "Despesa",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "4.1.2",
+            "nome": "Despesa com aluguel",
+            "grupo": "Despesa"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    },
+    {
+      "iteracao": 1,
+      "tool_call_id": "call_71c3afb32c7449eaa5a1a864ad321258",
+      "nome": "consultar_plano_de_contas",
+      "argumentos": {
+        "termo": "bancos",
+        "grupo": "Ativo",
+        "codigo": null,
+        "listar_todas": false
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "total": 1,
+        "contas": [
+          {
+            "codigo": "1.1.2",
+            "nome": "Bancos conta movimento",
+            "grupo": "Ativo"
+          }
+        ],
+        "erro_codigo": null,
+        "mensagem": "1 conta(s) encontrada(s)."
+      },
+      "erro": null,
+      "duracao_ms": 0
+    },
+    {
+      "iteracao": 2,
+      "tool_call_id": "call_TNtJGCPs4on9OfNovZUMSS47",
+      "nome": "registrar_lancamento",
+      "argumentos": {
+        "partidas": [
+          {
+            "codigo_conta": "4.1.2",
+            "tipo": "debito",
+            "valor": "2500.00"
+          },
+          {
+            "codigo_conta": "1.1.2",
+            "tipo": "credito",
+            "valor": "2500.00"
+          }
+        ],
+        "historico": "Pagamento do aluguel do escritório referente a novembro de 2026, por transferência bancária.",
+        "justificativa": "A despesa de aluguel é debitada e a conta bancária é creditada pela saída de recursos."
+      },
+      "sucesso": true,
+      "resultado": {
+        "sucesso": true,
+        "status": "registrado",
+        "lancamento_id": "76cbe265-6ab2-4c60-aaee-02a2b94a8a96",
+        "timestamp_utc": "2026-12-02T12:57:16.355065+00:00",
+        "partidas": [
+          {
+            "codigo_conta": "4.1.2",
+            "nome_conta": "Despesa com aluguel",
+            "tipo": "debito",
+            "valor": "2500.00"
+          },
+          {
+            "codigo_conta": "1.1.2",
+            "nome_conta": "Bancos conta movimento",
+            "tipo": "credito",
+            "valor": "2500.00"
+          }
+        ],
+        "total_debitos": "2500.00",
+        "total_creditos": "2500.00",
+        "historico": "Pagamento do aluguel do escritório referente a novembro de 2026, por transferência bancária.",
+        "justificativa": "A despesa de aluguel é debitada e a conta bancária é creditada pela saída de recursos.",
+        "erros": [],
+        "mensagem": "Lançamento contábil validado e registrado com sucesso."
+      },
+      "erro": null,
+      "duracao_ms": 1
+    }
+  ],
+  "eventos_fallback": [],
+  "erros_recuperados": [],
+  "validacao_final": {
+    "valido": true,
+    "total_debitos": "2500.00",
+    "total_creditos": "2500.00",
+    "erros": []
+  },
+  "lancamento_registrado": {
+    "sucesso": true,
+    "status": "registrado",
+    "lancamento_id": "76cbe265-6ab2-4c60-aaee-02a2b94a8a96",
+    "timestamp_utc": "2026-12-02T12:57:16.355065+00:00",
+    "partidas": [
+      {
+        "codigo_conta": "4.1.2",
+        "nome_conta": "Despesa com aluguel",
+        "tipo": "debito",
+        "valor": "2500.00"
+      },
+      {
+        "codigo_conta": "1.1.2",
+        "nome_conta": "Bancos conta movimento",
+        "tipo": "credito",
+        "valor": "2500.00"
+      }
+    ],
+    "total_debitos": "2500.00",
+    "total_creditos": "2500.00",
+    "historico": "Pagamento do aluguel do escritório referente a novembro de 2026, por transferência bancária.",
+    "justificativa": "A despesa de aluguel é debitada e a conta bancária é creditada pela saída de recursos.",
+    "erros": [],
+    "mensagem": "Lançamento contábil validado e registrado com sucesso."
+  },
+  "status_final": "completed",
+  "resposta_final": "Lançamento registrado com sucesso.\n\n- **Débito:** Despesa com aluguel (4.1.2) — R$ 2.500,00\n- **Crédito:** Bancos conta movimento (1.1.2) — R$ 2.500,00\n- **Histórico:** Pagamento do aluguel do escritório referente a novembro de 2026, por transferência bancária.\n- **Justificativa:** A despesa de aluguel é debitada e a conta bancária é creditada pela saída de recursos.\n- **ID do lançamento:** `76cbe265-6ab2-4c60-aaee-02a2b94a8a96`"
+}
